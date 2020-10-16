@@ -1,32 +1,26 @@
 # Index
 - [Variables](https://github.com/BOBBAIcloudwithpants/configure/wiki/Configure-API-Document#variables)
-- func Watch(filename string) (configure *File, err error)
-- Option
-  - func newOption() Option
-- Watcher
+- [func Watch(filename string, listenFunc ListenFunc) (configure *File, err error)](https://github.com/BOBBAIcloudwithpants/configure/wiki/Configure-API-Document#func-watch)
+- [Option](https://github.com/BOBBAIcloudwithpants/configure/wiki/Configure-API-Document#option)
+- [Watcher](https://github.com/BOBBAIcloudwithpants/configure/wiki/Configure-API-Document#watcher)
   - type ListenFunc func(string)
-  - func defaultListen(filepath string)
   - func NewWatcher(done chan bool, f *File) *Watcher
   - func (w *Watcher) Watch()
   - func Read(f string) (string, error)
-  - func watchFile(filePath string) error
-- File
-  - func newFile(file *os.File, content string) *File
-  - func newFileWithOpt(file *os.File, content string, option Option) *File
+
+- [File](https://github.com/BOBBAIcloudwithpants/configure/wiki/Configure-API-Document#file)
   - func (f *File) Parse() error
   - func (f *File) SetContent(content string)
-  - func (f *File) section(name string) (s *Section,e error)
   - func (f *File) Section(name string) (s *Section)
   - func (f *File) Filename() string
-- Section
-  - func newSection(name string,  f *File) *Section
-  - func (s *Section)appendItem(item *Item)
+
+- [Section](https://github.com/BOBBAIcloudwithpants/configure/wiki/Configure-API-Document#section)
   - func (s *Section)Name() string
   - func (s *Section)AppendInFile(f *File)
-  - func (s *Section) key(name string) (item *Item, err error)
   - func (s *Section) Key(name string) (item *Item)
   - func NewSection(name string, content []string, f *File) (s *Section, e error)
-- Item
+
+- [Item](https://github.com/BOBBAIcloudwithpants/configure/wiki/Configure-API-Document#item)
   - func newItem(section *Section, name string, val string, desp string) *Item
   - func (t *Item) Val() string
   - func (t *Item) Name() string
@@ -64,6 +58,28 @@ var (
 # func Watch
 Watch 是 configure包提供给用户的最主要的接口，这个接口提供了配置文件解析，监听等全部功能。
 ```go
-func Watch(filename string) (configure *File, err error)
+func Watch(filename string, listenFunc ListenFunc) (configure *File, err error)
 ```
+listenFunc 是用户自定义的修改后的事件，其定义如下:
+```go
+type ListenFunc func(string)
+```
+
+# Option
+Option 是解析配置文件时的一些设置选项的结构定义。其中包含了配置文件的切割符号，以及用于标识注释的符号，定义如下:
+```go
+type Option struct {
+
+	// 如何切割给定的配置文件，默认为按行
+	Separation string
+
+	// 用于标识注释的符号
+	DescriptionIdentity string
+}
+```
+
+# Watcher
+
+
+
  
