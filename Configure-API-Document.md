@@ -5,10 +5,10 @@
 - [Watcher](https://github.com/BOBBAIcloudwithpants/configure/wiki/Configure-API-Document#watcher)
 
 - [File](https://github.com/BOBBAIcloudwithpants/configure/wiki/Configure-API-Document#file)
-  - func (f *File) Parse() error
-  - func (f *File) SetContent(content string)
-  - func (f *File) Section(name string) (s *Section)
-  - func (f *File) Filename() string
+  - [func (f *File) Parse() error](https://github.com/BOBBAIcloudwithpants/configure/wiki/Configure-API-Document#func-parse)
+  - [func (f *File) SetContent(content string)](https://github.com/BOBBAIcloudwithpants/configure/wiki/Configure-API-Document#func-setcontent)
+  - [func (f *File) Section(name string) (s *Section)](https://github.com/BOBBAIcloudwithpants/configure/wiki/Configure-API-Document#func-section)
+  - [func (f *File) Filename() string](https://github.com/BOBBAIcloudwithpants/configure/wiki/Configure-API-Document#func-filename)
 
 - [Section](https://github.com/BOBBAIcloudwithpants/configure/wiki/Configure-API-Document#section)
   - func (s *Section)Name() string
@@ -86,5 +86,40 @@ type Watcher struct {
 
 # File
 File 是存放用户的配置文件相关信息(如Reader)，解析时的设置，以及解析后的结果，同时提供了能够访问解析得到的结果的区域，键值等方法。
+File 的定义如下:
+```go
+// 配置文件的结构体
+type File struct {
+	file *os.File			// 读取的配置文件的 reader
+	sections []*Section	    // 配置文件中包含的 section
+	parser *Parser			// 用于解析配置文件的 parser
+}
+```
+
+### func Parse
+```go
+func (f * File) Parse() error
+```
+Parse的作用是根据parser中的内容解析配置文件，解析出得结果会放在 sections 中
+
+### func SetContent
+```go
+func (f * File) SetContent(content string) 
+```
+SetContent 的作用是设置 parser 中的内容为content，以便之后进行解析
+
+### func Section
+```go
+func (f *File) Section(name string) (s *Section)
+```
+Section 会根据name查找名字为 name 的区域s，如果没有找到则返回nil
+
+#### func Filename
+```go
+func (f *File) Filename() string
+```
+Filename 获取当前读取的配置文件的文件路径
+
+
 
  
