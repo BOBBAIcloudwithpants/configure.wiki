@@ -1,3 +1,6 @@
+# Overview
+Configure 是一个能够解析配置文件，同时根据配置文件的修改做监听与相应的包。
+
 # Index
 - [Variables](https://github.com/BOBBAIcloudwithpants/configure/wiki/Configure-API-Document#variables)
 - [func Watch(filename string, listenFunc ListenFunc) (configure *File, err error)](https://github.com/BOBBAIcloudwithpants/configure/wiki/Configure-API-Document#func-watch)
@@ -11,18 +14,17 @@
   - [func (f *File) Filename() string](https://github.com/BOBBAIcloudwithpants/configure/wiki/Configure-API-Document#func-filename)
 
 - [Section](https://github.com/BOBBAIcloudwithpants/configure/wiki/Configure-API-Document#section)
-  - func (s *Section)Name() string
-  - func (s *Section)AppendInFile(f *File)
-  - func (s *Section) Key(name string) (item *Item)
-  - func NewSection(name string, content []string, f *File) (s *Section, e error)
+  - [func (s *Section)Name() string](https://github.com/BOBBAIcloudwithpants/configure/wiki/Configure-API-Document#func-name)
+  - [func (s *Section)AppendInFile(f *File)](https://github.com/BOBBAIcloudwithpants/configure/wiki/Configure-API-Document#func-filename)
+  - [func (s *Section) Key(name string) (item *Item)](https://github.com/BOBBAIcloudwithpants/configure/wiki/Configure-API-Document#func-key)
+  - [func NewSection(name string, content []string, f *File) (s *Section, e error)](https://github.com/BOBBAIcloudwithpants/configure/wiki/Configure-API-Document#func-newsection)
 
 - [Item](https://github.com/BOBBAIcloudwithpants/configure/wiki/Configure-API-Document#item)
-  - func newItem(section *Section, name string, val string, desp string) *Item
-  - func (t *Item) Val() string
-  - func (t *Item) Name() string
-  - func (t *Item) Description() string
-  - func (t *Item) SetSection(s *Section)
-  - func NewItem(section *Section, s string, description string) *Item
+  - [func (t *Item) Val() string](https://github.com/BOBBAIcloudwithpants/configure/wiki/Configure-API-Document#func-val)
+  - [func (t *Item) Name() string](https://github.com/BOBBAIcloudwithpants/configure/wiki/Configure-API-Document#func-name)
+  - [func (t *Item) Description() string](https://github.com/BOBBAIcloudwithpants/configure/wiki/Configure-API-Document#func-description)
+  - [func (t *Item) SetSection(s *Section)](https://github.com/BOBBAIcloudwithpants/configure/wiki/Configure-API-Document#func-setsection)
+  - [func NewItem(section *Section, s string, description string) *Item](https://github.com/BOBBAIcloudwithpants/configure/wiki/Configure-API-Document#func-newitem)
 
 # Variables
 变量为一些自定义的异常，默认配置选项和用于解析文本的正则表达式。
@@ -114,11 +116,90 @@ func (f *File) Section(name string) (s *Section)
 ```
 Section 会根据name查找名字为 name 的区域s，如果没有找到则返回nil
 
-#### func Filename
+### func Filename
 ```go
 func (f *File) Filename() string
 ```
 Filename 获取当前读取的配置文件的文件路径
+
+# Section
+Section 代表着配置文件中的不同区域，它承载了配置文件解析后的结果，同时提供了能够返回其中的键值对的接口。
+Section实体的定义如下:
+```go
+type Section struct {
+	name string				// 区域名称
+	items []*Item			        // 该区域下的全部 Item
+	file *File				// 该区域所属的配置文件
+}
+```
+
+### func Name
+```go
+func (s *Section)Name() string
+```
+Name 返回了这个 Section 的名称
+
+### func AppendInFile
+```go
+func (s *Section)AppendInFile(f *File)
+```
+AppendInFile 将区域s加入配置文件实体f当中
+
+### func Key
+```go
+func (s *Section) Key(name string) (item *Item)
+```
+Key 返回了名称为name的该区域下的section，如果不存在名称为 name 的section则返回nil
+
+### func NewSection
+```go
+func NewSection(name string, content []string, f *File) (s *Section, e error)
+```
+NewSection 返回一个名称为 name，内容为 content，所属的配置文件实体为 f 的section
+
+
+# Item
+Item 是存放键值对的实体，提供了获取 key, value 以及 description 的接口。
+Item 的定义如下:
+```go
+type Item struct {
+	name string			// 这个配置项的名称
+	val string			// 配置项的值
+	description string		// 配置项的描述
+	section *Section		// 上一级的Section
+}
+```
+
+### func Val
+```go
+func (t *Item) Val() string
+```
+Val 获取这个 Item 对应的 Value
+
+### func Key
+```go
+func (t *Item) Name() string
+```
+Name 获取这个 Item 对应的 Name
+
+### func Description
+```go
+func (t *Item) Description() string
+```
+Description 获取这个 Item 对应的描述
+
+### func SetSection
+```go
+func (t *Item) SetSection(s *Section)
+```
+SetSection 将 t 所属的 Section 定义为 s
+
+### func NewItem
+```go
+func NewItem(section *Section, s string, description string) *Item
+```
+NewItem 返回属于 section，名字为s，描述为description的 Item 
+
 
 
 
