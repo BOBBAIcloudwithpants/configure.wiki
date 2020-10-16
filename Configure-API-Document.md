@@ -1,0 +1,19 @@
+# Index
+- Variables
+- Constants
+- func Watch(filename string) (configure *File, err error)
+- Watcher
+  - type ListenFunc func(string)
+  - func defaultListen(filepath string)
+  - func NewWatcher(done chan bool, f *File) *Watcher
+  - func (w *Watcher) Watch()
+  - func Read(f string) (string, error)
+  - func watchFile(filePath string) error
+- File
+  - func newFile(file *os.File, content string) *File
+  - func newFileWithOpt(file *os.File, content string, option Option) *File
+  - func (f *File) Parse() error
+  - func (f *File) SetContent(content string)
+  - func (f *File) section(name string) (s *Section,e error)
+  - func (f *File) Section(name string) (s *Section)
+  - func (f *File) Filename() string
