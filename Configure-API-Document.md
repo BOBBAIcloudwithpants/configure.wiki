@@ -3,10 +3,6 @@
 - [func Watch(filename string, listenFunc ListenFunc) (configure *File, err error)](https://github.com/BOBBAIcloudwithpants/configure/wiki/Configure-API-Document#func-watch)
 - [Option](https://github.com/BOBBAIcloudwithpants/configure/wiki/Configure-API-Document#option)
 - [Watcher](https://github.com/BOBBAIcloudwithpants/configure/wiki/Configure-API-Document#watcher)
-  - type ListenFunc func(string)
-  - func NewWatcher(done chan bool, f *File) *Watcher
-  - func (w *Watcher) Watch()
-  - func Read(f string) (string, error)
 
 - [File](https://github.com/BOBBAIcloudwithpants/configure/wiki/Configure-API-Document#file)
   - func (f *File) Parse() error
@@ -35,7 +31,7 @@
 ```go
 
 var (
-	DefaultSeparation = "\n"				// 分隔符，默认为换行符
+	DefaultSeparation = "\n"			// 分隔符，默认为换行符
 	DefaultDescriptionIdentity = "#"		// 注释符号，默认为 #
 )
 ```
@@ -79,7 +75,16 @@ type Option struct {
 ```
 
 # Watcher
+Watcher 是用于接收用户传入的文件路径，listenFunc, 并根据这些参数来解析配置文件，监听配置文件。Watcher的定义如下:
+```go
+type Watcher struct {
+	Done chan bool				// 子进程是否已经完成的管道
+	listen ListenFunc			// 配置文件发生改变时
+	File *File				// 存储 Watcher 监听的文件的相关信息和解析器
+}
+```
 
-
+# File
+File 是存放用户的配置文件相关信息(如Reader)，解析时的设置，以及解析后的结果，同时提供了能够访问解析得到的结果的区域，键值等方法。
 
  
