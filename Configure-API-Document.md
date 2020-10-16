@@ -2,6 +2,8 @@
 - Variables
 - Constants
 - func Watch(filename string) (configure *File, err error)
+- Option
+  - func newOption() Option
 - Watcher
   - type ListenFunc func(string)
   - func defaultListen(filepath string)
@@ -33,5 +35,17 @@
   - func (t *Item) SetSection(s *Section)
   - func NewItem(section *Section, s string, description string) *Item
 
-# 
+# Variables
+变量为一些自定义的异常，默认配置选项和用于解析文本的正则表达式。
+
+## File 的默认配置项
+```go
+
+var (
+	DefaultSeparation = "\n"				// 分隔符，默认为换行符
+	DefaultDescriptionIdentity = "#"		// 注释符号，默认为 #
+)
+```
+
+
  
