@@ -1,6 +1,5 @@
 # Index
-- Variables
-- Constants
+- [Variables](https://github.com/BOBBAIcloudwithpants/configure/wiki/Configure-API-Document#variables)
 - func Watch(filename string) (configure *File, err error)
 - Option
   - func newOption() Option
@@ -38,7 +37,7 @@
 # Variables
 变量为一些自定义的异常，默认配置选项和用于解析文本的正则表达式。
 
-## File 的默认配置项
+1. File 的默认配置项
 ```go
 
 var (
@@ -47,5 +46,24 @@ var (
 )
 ```
 
+2. 解析 Section 名字的正则表达式
+```go
+var (
+	SectionExp = "\\[[a-zA-Z0-9]*\\]"
+)
+```
 
+3. 解析 Description 和键值等式的变量
+```go
+var (
+	Description = "# .*"
+	Equation = ".* = .*"
+)
+```
+
+# func Watch
+Watch 是 configure包提供给用户的最主要的接口，这个接口提供了配置文件解析，监听等全部功能。
+```go
+func Watch(filename string) (configure *File, err error)
+```
  
