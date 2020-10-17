@@ -4,6 +4,7 @@ Configure 是一个能够解析配置文件，同时根据配置文件的修改�
 # Index
 - [Variables](https://github.com/BOBBAIcloudwithpants/configure/wiki/Configure-API-Document#variables)
 - [func Watch(filename string, listenFunc ListenFunc) (configure *File, err error)](https://github.com/BOBBAIcloudwithpants/configure/wiki/Configure-API-Document#func-watch)
+- [func WatchWithOption(filename string, listenFunc ListenFunc, option Option) (configure *File, err error)](https://github.com/BOBBAIcloudwithpants/configure/wiki/Configure-API-Document#func-watchwithoption)
 - [Option](https://github.com/BOBBAIcloudwithpants/configure/wiki/Configure-API-Document#option)
 - [Watcher](https://github.com/BOBBAIcloudwithpants/configure/wiki/Configure-API-Document#watcher)
 
@@ -58,6 +59,13 @@ Watch 是 configure包提供给用户的最主要的接口，这个接口提供�
 ```go
 func Watch(filename string, listenFunc ListenFunc) (configure *File, err error)
 ```
+
+# func WatchWithOption
+WatchWithOption 与 Watch 功能类似，但是通过option参数使得用户能够自定义一些解析选项。
+```go
+func WatchWithOption(filename string, listenFunc ListenFunc, option Option) (configure *File, err error)
+```
+
 listenFunc 是用户自定义的修改后的事件，其定义如下:
 ```go
 type ListenFunc func(string)
